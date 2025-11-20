@@ -1,0 +1,20 @@
+{
+    "app_name": "Demostració Swearit",
+    "toggle_theme": "Canviar el tema",
+    "theme_light": "Clar",
+    "theme_dark": "Fosc",
+    "language": "Idioma",
+    "welcome_message": "Benvingut a l'aplicació!",
+    "not_found_title": "404",
+    "not_found_message": "Ups! La pàgina que busques no existeix.",
+    "go_home": "Anar a l'inici",
+    "go_back": "Tornar",
+    "offline_message": "Actualment estàs sense connexió! Si us plau, comprova la teva connexió a internet.",
+    "work_in_progress": "🚧 Treball en curs",
+    "error_boundary_message": "Alguna cosa fora del nostre control ha passat!.",
+    "new_version_available": "Nova versió disponible",
+    "reload_to_update": "Recarrega per actualitzar a l'última versió.",
+    "auto_update_in_seconds": "L'aplicació s'actualitzarà automàticament en {{seconds}} segons…",
+    "close_update_notification": "Tancar notificació d'actualització",
+    "reload": "Recarregar"
+}

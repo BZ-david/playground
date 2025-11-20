@@ -1,0 +1,20 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Using built-in Node version"
+        - npm i -g pnpm
+        - pnpm i --no-frozen-lockfile
+    build:
+      commands:
+        # - pnpm test:ci
+        - pnpm build:ci
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"
+
+runtime:
+  name: nodejs
+  version: 24

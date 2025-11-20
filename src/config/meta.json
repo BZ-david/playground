@@ -1,0 +1,39 @@
+{
+    "home": {
+        "title": "Home - Demo App",
+        "description": "Welcome to the home page of Demo App",
+        "og": {
+            "title": "Home - Demo App",
+            "description": "Welcome to the home page",
+            "type": "website"
+        },
+        "twitter": {
+            "card": "summary",
+            "title": "Home - Demo App",
+            "description": "Welcome to the home page"
+        }
+    },
+    "about": {
+        "title": "About - Demo App",
+        "description": "Learn more about Demo App",
+        "og": {
+            "title": "About - Demo App",
+            "description": "Learn more about us",
+            "type": "website"
+        }
+    },
+    "default": {
+        "title": "Demo App",
+        "description": "A modern React app with TanStack Router and Tailwind CSS",
+        "og": {
+            "title": "Demo App",
+            "description": "A modern React app",
+            "type": "website"
+        },
+        "twitter": {
+            "card": "summary",
+            "title": "Demo App",
+            "description": "A modern React app"
+        }
+    }
+}

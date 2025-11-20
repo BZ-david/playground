@@ -1,0 +1,46 @@
+#!/bin/sh
+# . "$(dirname "$0")/_/husky.sh"
+set -e
+
+# Check if this is the initial commit (no HEAD exists yet)
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  branch=$(git rev-parse --abbrev-ref HEAD)
+  echo "Checking your current branch: $branch"
+
+  if [ "$branch" = "master" ] || [ "$branch" = "develop" ]; then
+    echo '❌ Do not commit directly to develop or master'
+    exit 1
+  fi
+
+  if ! echo "$branch" | grep -E -q '^(feature|bugfix|hotfix|release)/.+$|^develop$|^main$'; then
+    echo "❌ Branch name '$branch' doesn't follow Git Flow naming convention"
+    exit 1
+  fi
+else
+  echo "📝 Initial commit - skipping branch checks"
+fi
+
+
+echo '🔍 Running pre-commit checks...'
+
+# Run shared lint and type-check only on develop or master
+if [ "$branch" = "develop" ] || [ "$branch" = "master" ]; then
+  echo "🔒 Running shared lint and type-check on $branch..."
+  sh ./scripts/git-checks.sh || exit 1
+else
+  echo "ℹ️  Skipping shared lint/type-check for branch: $branch"
+fi
+
+
+echo 'Running pre-commit check'
+pnpm run check
+
+# Run lint-staged
+echo '🎯 Running lint-staged...'
+if ! npx lint-staged; then
+  echo '❌ Lint-staged failed. Please fix the issues before committing.'
+  exit 1
+fi
+
+
+echo '✅ Pre-commit checks passed. Proceeding with commit...'
