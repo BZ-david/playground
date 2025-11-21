@@ -7,7 +7,6 @@ import { I18nextProvider } from "react-i18next";
 import { LoadingScreen, NewVersionPrompt, OfflineBanner } from "~/components";
 import { ThemeProvider, useOnlineStatus } from "~/hooks";
 import i18n from "~/i18n";
-import "~/styles/global.css";
 import { QueryProvider } from "../query-provider";
 
 /**
@@ -65,7 +64,7 @@ export default function AppProvider({
           <Suspense fallback={<LoadingScreen />}>
             {children}
             <TanstackDebugger />
-              <NewVersionPrompt />
+            <NewVersionPrompt />
           </Suspense>
         </AppProviders>
       </I18nextProvider>
