@@ -7,7 +7,7 @@ import {
   useQueryClient,
   type UseQueryOptions,
 } from "@tanstack/react-query";
-import { gqlClient } from "~/graphql/client";
+import { gqlRequest } from "~/graphql/client";
 import type {
   IApiResponse,
   IAppRequest,
@@ -252,7 +252,7 @@ export const useGqlQuery = <TData = unknown, TVariables = unknown>({
 }: UseGqlQueryOptions<TData, TVariables>) => {
   return useQuery<TData, Error>({
     queryFn: async () => {
-      return await gqlClient.request<TData>(query, variables as object);
+      return await gqlRequest<TData>(query, variables as object);
     },
     retry: 1,
     ...queryOptions,
@@ -275,7 +275,7 @@ export const useGqlMutate = <
   const queryClient = useQueryClient();
   return useMutation<TData, Error, TVariables>({
     mutationFn: async (variables: TVariables) => {
-      return await gqlClient.request<TData>(mutation, variables as object);
+      return await gqlRequest<TData>(mutation, variables as object);
     },
     onSuccess: (data, ...rest) => {
       if (useDefaultToast) {

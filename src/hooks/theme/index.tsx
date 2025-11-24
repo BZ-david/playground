@@ -13,7 +13,7 @@ const ThemeProvider = ({ children }: IProps) => {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute("data-theme", theme);
+    root.setAttribute("data-theme", "light");
   }, [theme]);
 
   const handleToggleTheme = async () => {

@@ -1,0 +1,18 @@
+{
+  "header": {
+    "organizationInfo": "Organization info"
+  },
+  "content": {
+    "description": "Description",
+    "organizationId": "Organization id",
+    "taxId": "Tax id",
+    "website": "Website",
+    "email": "Email",
+    "phone": "Phone",
+    "socialLinks": "Social links",
+    "customerReviews": "Customer reviews",
+    "reviews": "Reviews",
+    "addYours": "Add yours",
+    "organizationEmptyReviews": "This organization has not received any reviews yet"
+  }
+}

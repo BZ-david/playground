@@ -1,0 +1,25 @@
+{
+    "app_name": "Swearit Demo",
+    "toggle_theme": "Toggle theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "language": "Language",
+    "welcome_message": "Welcome to the App!",
+    "not_found_title": "404",
+    "not_found_message": "Oops! The page you're looking for doesn't exist.",
+    "go_home": "Go Home",
+    "go_back": "Go Back",
+    "offline_message": "You are currently offline! Please check your internet connection.",
+    "work_in_progress": "🚧 Work In Progress",
+    "error_boundary_message": "Something beyond our control happened!.",
+    "new_version_available": "New version available",
+    "reload_to_update": "Reload to update to the latest version.",
+    "auto_update_in_seconds": "The app will auto-update in {{seconds}} seconds…",
+    "close_update_notification": "Close update notification",
+    "reload": "Reload",
+    "tabs": {
+        "info": "PRODUCT INFO",
+        "milestones": "PRODUCT JOURNEY",
+        "reviews": "REVIEWS"
+    }
+}

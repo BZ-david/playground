@@ -1,0 +1,17 @@
+{
+    "inProgress": {
+        "title": "In process",
+        "description": "We are working on it, we are almost there!",
+        "link": "Go to Swearit.io"
+    },
+    "private": {
+        "title": "It's private",
+        "description": "This item cannot be shown",
+        "link": "Go to Swearit.io"
+    },
+    "notFound": {
+        "title": "404",
+        "description": "Oops! We can't find what you are looking for.",
+        "link": "Go to Swearit.io"
+    }
+}

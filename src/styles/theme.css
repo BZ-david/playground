@@ -1,8 +1,20 @@
 @theme inline {
-  --color-brand-text: var(--brand-text);
-  --color-brand-background: var(--brand-background);
   --color-brand-primary: var(--brand-primary);
   --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-gradient: linear-gradient(
+    90deg,
+    var(--brand-gradient-start),
+    var(--brand-gradient-end)
+  );
+  --color-brand-gradient-hover: linear-gradient(
+    90deg,
+    var(--brand-gradient-hover-start),
+    var(--brand-gradient-hover-end)
+  );
+
+  --color-brand-text: var(--brand-text);
+  --color-brand-background: var(--brand-background);
   --color-brand-danger: var(--brand-danger);
   --color-brand-success: var(--brand-success);
   --color-brand-info: var(--brand-info);
@@ -10,10 +22,16 @@
 }
 
 :root {
+  --brand-primary: #4e63a5;
+  --brand-secondary: #8298d5;
+  --brand-accent: #651366;
+  --brand-gradient-start: #4e63a5;
+  --brand-gradient-end: #8298d5;
+  --brand-gradient-hover-start: var(--brand-accent);
+  --brand-gradient-hover-end: var(--brand-gradient-start);
+
   --brand-text: #4b5563;
   --brand-background: #ffffff;
-  --brand-primary: #2563eb;
-  --brand-secondary: #6b7280;
   --brand-danger: #ef4444;
   --brand-success: #10b981;
   --brand-info: #3b82f6;
@@ -23,8 +41,6 @@
 [data-theme="light"] {
   --brand-text: #000000;
   --brand-background: #ffffff;
-  --brand-primary: #2563eb;
-  --brand-secondary: #6b7280;
   --brand-danger: #ef4444;
   --brand-success: #10b981;
   --brand-info: #3b82f6;
@@ -34,8 +50,6 @@
 [data-theme="dark"] {
   --brand-text: #f3f4f6;
   --brand-background: #202020;
-  --brand-primary: #3b82f6;
-  --brand-secondary: #9ca3af;
   --brand-danger: #f87171;
   --brand-success: #34d399;
   --brand-info: #60a5fa;

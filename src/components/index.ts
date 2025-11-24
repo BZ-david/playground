@@ -11,7 +11,6 @@ import AppButton, {
   OutlineButton,
 } from "./button";
 import AppLayout from "./layout";
-import Header from "./layout/Header";
 
 // ========================VERSION PROMPT
 import NewVersionPrompt from "./version-prompt";
@@ -25,7 +24,6 @@ export {
   CleanButton,
   ErrorBoundary,
   GradientButton,
-  Header,
   HiddenSection,
   LoadingScreen,
   Meta,

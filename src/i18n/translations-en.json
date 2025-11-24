@@ -1,0 +1,30 @@
+{
+    "general": {
+        "seeMore": "See more",
+        "seeLess": "See less",
+        "copied": "copied!",
+        "translations": "Translations",
+        "select": "Select",
+        "selected": "Selected",
+        "readMore": "Read more",
+        "en": "English",
+        "es": "Spanish"
+    },
+    "translate": {
+        "title": "Selected language"
+    },
+    "header": {
+        "content": {
+            "aboutSwearit": "ABOUT SWEAR IT",
+            "helpCenter": "HELP CENTER",
+            "legal": "Legal",
+            "backToProduct": "BACK TO PRODUCT"
+        }
+    },
+    "footer": {
+        "content": {
+            "aboutSwearit": "ABOUT SWEAR IT",
+            "legal": "Legal"
+        }
+    }
+}

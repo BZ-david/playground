@@ -1,0 +1,20 @@
+{
+  "content": {
+    "textReviewTitle": "Escribe una reseña",
+    "textReviewSubTitleUp": "Compartir es vivir. ¡Tus comentarios",
+    "textReviewSubTitleDown": "son bienvenidos!",
+    "reviewTitle": "TÍTULO",
+    "reviewTitleHolder": "Título",
+    "name": "Tu nombre",
+    "nameHolder": "Nombre",
+    "yourComment": "Tu comentario",
+    "yourCommentHolder": "Comentario",
+    "email": "Tu email",
+    "emailHolder": "correoejemplo@gmail.com",
+    "touchCountHearth": "¿Cuánto te ha gustado?",
+    "postButton": "Publicar",
+    "doneReviewTitle": "Opinión Recibida!",
+    "doneReviewSubTitle": "Haces de Swear IT un lugar mejor. Gracias por compartir tus pensamientos.",
+    "doneButton": "Hecho"
+  }
+}

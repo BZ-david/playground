@@ -1,12 +1,8 @@
-import { useLocation } from "@tanstack/react-router";
-import metaConfig from "~/config/meta.json";
+import { useAppStore } from "~/store";
 
-export function useMeta() {
-  const location = useLocation();
-  const path = location.pathname.replace(/^\//, "").split("/")[0] || "home"; 
-  
-  if (Object.prototype.hasOwnProperty.call(metaConfig, path)) {
-    return metaConfig[path as keyof typeof metaConfig];
-  }
-  return metaConfig.default;
-}
+export const useMeta = () => {
+  const meta = useAppStore((s) => s.meta);
+  const setMeta = useAppStore((s) => s.setMeta);
+
+  return { ...meta, setMeta };
+};

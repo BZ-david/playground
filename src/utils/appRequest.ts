@@ -2,34 +2,20 @@ import axios, {
   type AxiosResponse,
   type InternalAxiosRequestConfig,
 } from "axios";
-import type { IApiResponse, IAppRequest, IMaybe } from "~/types";
+import i18n from "~/i18n";
+import type { IApiResponse, IAppRequest } from "~/types";
 import { notify } from "~/utils/appNotification";
-import { clearAppCookies, getValue, storeValue } from "~/utils/appStorage";
-import {
-  clientRefreshToken,
-  clientToken,
-  oneHrExpiryTime,
-} from "~/utils/constants";
+import { getValue } from "~/utils/appStorage";
+import { clientToken } from "~/utils/constants";
 import {
   AppContentType,
   AppNotificationType,
   HttpMethodType,
 } from "~/utils/enums";
+import { objectToFormData } from "~/utils/helpers";
 
 const _baseURL = import.meta.env.VITE_API_URL;
 export const _baseTimeOut = import.meta.env.VITE_API_TIMEOUT || 50_000;
-
-/**
- * @function logoutUser
- * @description Function to logout user and redirect to login
- */
-const logoutUser = () => {
-  clearAppCookies();
-  notify(AppNotificationType.ERROR, {
-    message: "Session Expired",
-    description: "Please login again to continue.",
-  });
-};
 
 const httpClient = axios.create({
   baseURL: _baseURL,
@@ -42,82 +28,30 @@ const httpClient = axios.create({
 
 interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
   useToken?: boolean;
+  useLocale?: boolean;
 }
 
 // Add a request interceptor to handle token logic
 httpClient.interceptors.request.use(
-  async (config: CustomAxiosRequestConfig) => {
-    // Skip token logic if useToken is explicitly set to false
+  (config: CustomAxiosRequestConfig) => {
+    const token = getValue(clientToken);
+    if (token && token != null && token !== "null" && token !== "undefined") {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
 
-    const publicEndpoints = ["auth/login", "auth/refresh"];
+    if (config.useLocale !== false) {
+      config.headers["X-Lang"] = i18n.language;
+    }
+
     if (
-      config.useToken === false ||
-      (config.url &&
-        publicEndpoints.some((endpoint) => config.url?.includes(endpoint)))
+      config.headers?.["Content-Type"] &&
+      config.headers?.["Content-Type"] === AppContentType.MULTIPART
     ) {
-      console.log("Skipping token logic for this request");
-      return config;
-    }
-
-    const accessToken = getValue<IMaybe<string>>(clientToken);
-    const refreshToken = getValue<IMaybe<string>>(clientRefreshToken);
-
-    // If both tokens are missing, block authenticated requests early
-    if (!accessToken && !refreshToken) {
-      console.log("No tokens found, logging out user");
-      clearAppCookies();
-      // window.location.href = "/";
-      return Promise.reject(new Error("Invalid session"));
-    }
-
-    // If access token is expired but refresh token exists, refresh tokens
-    if (!accessToken && refreshToken) {
-      try {
-        console.log("Access token expired, refreshing... 🤔, please wErk🤣");
-
-        // Call refresh token API
-        const refreshResponse = await axios.post(`${_baseURL}auth/refresh`, {
-          refresh: refreshToken,
-        });
-        console.log(
-          "Refresh response =>",
-          "New token received for the next 1 hour ✅"
-        );
-        const newToken = refreshResponse.data?.data?.token;
-        if (newToken?.value && newToken?.lifetime) {
-          // Convert lifetime to number if needed
-          let tokenLifetime = newToken.lifetime;
-          if (typeof tokenLifetime === "string") {
-            tokenLifetime = parseInt(tokenLifetime, 10);
-          }
-          if (!tokenLifetime || isNaN(tokenLifetime)) {
-            tokenLifetime = oneHrExpiryTime;
-          }
-          // Store the new access token
-          storeValue({
-            key: clientToken,
-            value: newToken.value,
-            _expiryTime: tokenLifetime,
-          });
-
-          // Use new access token for this request
-          config.headers.Authorization = `Bearer ${newToken.value}`;
-          console.log("Access token refreshed successfully 😎");
-        } else {
-          console.log("Invalid refresh response, logging out user 😂");
-          logoutUser();
-          return Promise.reject(new Error("Failed to refresh tokens"));
-        }
-      } catch (error) {
-        console.error("Token refresh failed 😂", error);
-        // Token refresh failed, logout user
-        logoutUser();
-        return Promise.reject(
-          new Error("Session expired. Please login again. 😏")
-        );
-      }
-    } else if (accessToken) {
-      config.headers.Authorization = `Bearer ${accessToken}`;
+      config.headers["Content-Type"] = undefined;
+      config.data =
+        config.data instanceof FormData
+          ? config.data
+          : objectToFormData(config.data);
     }
 
     return config;
@@ -158,7 +92,7 @@ httpClient.interceptors.response.use(
  */
 
 export const appRequest = async <T = unknown>({
-  useToken = true,
+  useToken = false,
   method = HttpMethodType.GET,
   ...config
 }: IAppRequest): Promise<IApiResponse<T> | AxiosResponse<Blob>> => {

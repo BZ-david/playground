@@ -1,14 +1,14 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import type React from "react";
-import { Suspense, type JSX } from "react";
+import { Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { I18nextProvider } from "react-i18next";
-import { LoadingScreen, NewVersionPrompt, OfflineBanner } from "~/components";
+import { LoadingScreen, OfflineBanner } from "~/components";
 import { ThemeProvider, useOnlineStatus } from "~/hooks";
 import i18n from "~/i18n";
 import "~/styles/global.css";
-import { QueryProvider } from "../query-provider";
 
 /**
  * @author traj3ctory
@@ -16,26 +16,7 @@ import { QueryProvider } from "../query-provider";
  * @description Main application provider that wraps the entire app with necessary providers
  */
 
-// Utility to compose providers
-function composeProviders(
-  ...providers: Array<(props: { children: React.ReactNode }) => JSX.Element>
-) {
-  return providers.reduceRight(
-    (Accumulator, Provider) =>
-      ({ children }) =>
-        <Provider>{<Accumulator>{children}</Accumulator>}</Provider>,
-    ({ children }) => <>{children}</>
-  );
-}
-
-// AppProviders composed
-const AppProviders = composeProviders(
-  // NotificationProvider,
-  ThemeProvider,
-  (props) => <QueryProvider>{props.children}</QueryProvider>
-);
-
-function TanstackDebugger() {
+function QueryDebugger() {
   if (import.meta.env.DEV) {
     return (
       <>
@@ -50,6 +31,19 @@ function TanstackDebugger() {
   return null;
 }
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+    mutations: {
+      retry: 0,
+    },
+  },
+});
+
 export default function AppProvider({
   children,
 }: {
@@ -58,17 +52,19 @@ export default function AppProvider({
   const isOnline = useOnlineStatus();
 
   return (
-    <HelmetProvider>
-      <I18nextProvider i18n={i18n}>
-        <AppProviders>
-          {!isOnline && <OfflineBanner />}
-          <Suspense fallback={<LoadingScreen />}>
-            {children}
-            <TanstackDebugger />
-              <NewVersionPrompt />
-          </Suspense>
-        </AppProviders>
-      </I18nextProvider>
-    </HelmetProvider>
+    <ThemeProvider>
+      <HelmetProvider>
+        <I18nextProvider i18n={i18n}>
+          <QueryClientProvider client={queryClient}>
+            {!isOnline && <OfflineBanner />}
+            <Suspense fallback={<LoadingScreen />}>
+              {children}
+              <QueryDebugger />
+              {/* <NewVersionPrompt /> */}
+            </Suspense>
+          </QueryClientProvider>
+        </I18nextProvider>
+      </HelmetProvider>
+    </ThemeProvider>
   );
 }

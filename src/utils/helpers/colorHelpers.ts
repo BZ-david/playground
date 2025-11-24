@@ -73,7 +73,7 @@ export const generateTextColor = (backgroundColor: string): string => {
  * - If it's a single word with 2 letters: return both, uppercased. Example: "hw" → "HW".
  * - If it's a single word with 1+ letters (not equal to 2): return only the first letter, uppercased. Example: "Hello" → "H".
  */
-export const getInitials = (input: string): string => {
+export const getInitial = (input: string): string => {
   if (!input) return "";
   const trimmed = input.trim();
   if (!trimmed) return "";

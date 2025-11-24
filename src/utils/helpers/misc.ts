@@ -1,7 +1,7 @@
 import type { AxiosResponse } from "axios";
 import clsx, { type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
-import type { IMaybe, INotSure, ISelectOption } from "~/types";
+import type { IGetTypeFile, IMaybe, INotSure, ISelectOption } from "~/types";
 import { dateFormats } from "../constants";
 import { dayjs } from "./dateHelpers";
 import { capitalizeWord } from "./stringHelpers";
@@ -427,6 +427,48 @@ const snakeToTitleCase = (str: string) => {
   return str.replace(/_/g, " ").replace(/\b\w/g, (char) => char);
 };
 
+export const getInitials = (name: string) => {
+  const nameArray = name.split(" ");
+
+  return [nameArray[0][0], nameArray[1] ? nameArray[1][0] : nameArray[0][1]]
+    .join("")
+    .toUpperCase();
+};
+
+const getPercentage = (rating: number, maxValue: number) => {
+  return (rating / maxValue) * 100;
+};
+
+const getTypeFile: (type: string) => IGetTypeFile | undefined = (
+  type: string
+) => {
+  if (type.includes("pdf")) {
+    return {
+      name: "pdf",
+      contentType: type,
+    };
+  } else if (
+    type.includes("png") ||
+    type.includes("jpg") ||
+    type.includes("jpeg") ||
+    type.includes("gif")
+  ) {
+    return {
+      name: "image",
+      contentType: type,
+    };
+  } else if (
+    type.includes("mp4") ||
+    type.includes("ogg") ||
+    type.includes("webm")
+  ) {
+    return {
+      name: "video",
+      contentType: type,
+    };
+  }
+};
+
 export {
   appSorter,
   capitalizeWord,
@@ -444,6 +486,8 @@ export {
   formDataToObject,
   generateRandomUid,
   getPageTitleHeader,
+  getPercentage,
+  getTypeFile,
   hasCommonStrings,
   maskEmail,
   objectToFormData,

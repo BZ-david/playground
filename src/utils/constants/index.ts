@@ -100,3 +100,17 @@ export const yesOrNoChoiceEnum = {
   YES: "yes",
   NO: "no",
 };
+
+export const ERRORS = {
+  private: "private",
+  pending_payment: "pending_payment",
+  not_registered: "not_registered",
+  invalid_uuid: "invalid_uuid",
+} as const;
+
+export type ErrorCode = (typeof ERRORS)[keyof typeof ERRORS];
+
+export function isKnownError(code?: string | null): code is ErrorCode {
+  if (!code) return false;
+  return Object.values(ERRORS).includes(code as ErrorCode);
+}

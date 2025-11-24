@@ -1,0 +1,13 @@
+{
+  "content": {
+    "whatDoesThisMean": "What does this mean?",
+    "verified": "Verified",
+    "expirationDate": "Expiration date",
+    "verifiedBy": "Verified by",
+    "verifiedBySwearit": "Documentation verified by Swearit",
+    "viewProofInfo": "View proof info",
+    "viewProofInfoEvidence": "View evidences",
+    "closeProofModal": "Got it, thanks!",
+    "interestingThanks": "Interesting, thanks!"
+  }
+}

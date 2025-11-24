@@ -1,0 +1,30 @@
+{
+    "general": {
+        "seeMore": "Ver más",
+        "seeLess": "Ver menos",
+        "copied": "copiado!",
+        "translations": "Traducciones",
+        "select": "Seleccionar",
+        "selected": "Seleccionado",
+        "readMore": "Leer más",
+        "en": "Inglés",
+        "es": "Español"
+    },
+    "translate": {
+        "title": "Idioma seleccionado"
+    },
+    "header": {
+        "content": {
+            "aboutSwearit": "SOBRE SWEAR IT",
+            "helpCenter": "CENTRO DE AYUDA",
+            "legal": "Legal",
+            "backToProduct": "VOLVER AL PRODUCTO"
+        }
+    },
+    "footer": {
+        "content": {
+            "aboutSwearit": "SOBRE SWEAR IT",
+            "legal": "Legal"
+        }
+    }
+}

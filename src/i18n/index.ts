@@ -1,34 +1,23 @@
 import i18next from "i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
-import ca from "./locales/ca";
-import en from "./locales/en";
-import es from "./locales/es";
+import en from "./translations-en.json";
+import es from "./translations-es.json";
 
-const resources = {
-  ca,
-  en,
-  es,
-};
+// Single namespace 'translations' loading bundled resources (Option B parity)
+i18next.use(initReactI18next).init({
+  fallbackLng: { "en-US": ["en"], default: ["es"] },
+  ns: ["translations"],
+  defaultNS: "translations",
+  resources: {
+    en: { translations: en },
+    es: { translations: es },
+  },
+  returnObjects: true,
+  debug: import.meta.env.DEV,
+  interpolation: { escapeValue: false },
+  react: { useSuspense: true },
+});
 
-i18next
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    fallbackLng: {
-      "en-US": ["en"],
-      default: ["es"],
-    },
-    resources,
-    ns: ["common"],
-    defaultNS: "common",
-    returnObjects: true,
-    debug: import.meta.env.DEV,
-    react: {
-      useSuspense: false,
-    },
-  });
-
-i18next.languages = ["es", "en", "ca"];
+i18next.languages = ["es", "en"];
 
 export default i18next;

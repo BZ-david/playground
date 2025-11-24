@@ -1,0 +1,18 @@
+{
+  "header": {
+    "organizationInfo": "Información de la Organización"
+  },
+  "content": {
+    "description": "Descripción",
+    "organizationId": " Id de la organización",
+    "taxId": "Id de Impuesto",
+    "website": "Sitio Web",
+    "email": "Correo Electronico",
+    "phone": "Telefonos",
+    "socialLinks": "Redes sociales",
+    "customerReviews": "Opiniones de los consumidores",
+    "reviews": "Opiniones",
+    "addYours": "Agrega la tuya",
+    "organizationEmptyReviews": "Esta organización no ha recibido opiniones aún"
+  }
+}

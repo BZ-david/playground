@@ -1,0 +1,20 @@
+{
+  "content": {
+    "textReviewTitle": "Write a review",
+    "textReviewSubTitleUp": "Sharing is caring. Your feedback is",
+    "textReviewSubTitleDown": "always welcome!",
+    "reviewTitle": "TITLE",
+    "reviewTitleHolder": "Title",
+    "name": "Your name",
+    "nameHolder": "Name",
+    "yourComment": "Your comment",
+    "yourCommentHolder": "Comment",
+    "email": "Your email",
+    "emailHolder": "example@gmail.com",
+    "touchCountHearth": "How much did you like it?",
+    "postButton": "Post",
+    "doneReviewTitle": "Review Received!",
+    "doneReviewSubTitle": "You make Swear IT a better place. Thanks for sharing your thoughts.",
+    "doneButton": "Done"
+  }
+}

@@ -5,10 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        "brand-text": "var(--brand-text)",
-        "brand-background": "var(--brand-background)",
         "brand-primary": "var(--brand-primary)",
         "brand-secondary": "var(--brand-secondary)",
+        "brand-accent": "var(--brand-accent)",
+        "brand-gradient": "var(--brand-gradient)",
+        "brand-gradient-hover": "var(--brand-gradient-hover)",
+
+        "brand-text": "var(--brand-text)",
+        "brand-background": "var(--brand-background)",
         "brand-danger": "var(--brand-danger)",
         "brand-success": "var(--brand-success)",
         "brand-info": "var(--brand-info)",

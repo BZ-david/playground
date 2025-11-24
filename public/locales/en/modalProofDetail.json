@@ -1,0 +1,20 @@
+{
+  "content": {
+    "verified": "VERIFIED",
+    "proofPointForName": "Proof point for {{name}}",
+    "proofPointForBy": "Verified by",
+    "proofPointDescription": "proof point description",
+    "proofPointName": "proof point name",
+    "proofPointId": "proof point id",
+    "issuedBy": "issued",
+    "issuedBy2": "issued by",
+    "validUntil": "Valid until",
+    "milestoneName": "Milestone name",
+    "productName": "product name",
+    "productId": "product id",
+    "brandName": "brand name",
+    "mediaEvidence": "video",
+    "evidences": "view evidences",
+    "viewOnBlockchain": "View on Blockchain"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "header": {
+    "productInfo": "Product info",
+    "productJourney": "Product journey"
+  },
+  "content": {
+    "productEmptyReviews": "This product has not received any reviews yet",
+    "productEmptyMilestones": "No milestones have been added to this product",
+    "productDescription": "Description",
+    "productRelated": "Related products",
+    "productImages": "Product images",
+    "productLots": "lot",
+    "milestoneLocation": "Location",
+    "composition": "Composition",
+    "nutrientIngredients": "INGREDIENTS",
+    "nutrientPerServing": "NUTRIENTS PER SERVING",
+    "amountPerServing": "AMOUNT PER SERVING",
+    "percentDiary": "% DIARY VALUE",
+    "ingredients": "Ingredients:",
+    "energyValue": "Energy value",
+    "fat": "Fat",
+    "saturatedFattyAcids": "Saturated fatty acids",
+    "carbohydrate": "Carbohydrate",
+    "sugars": "Sugars",
+    "dietaryFiber": "Dietary fiber",
+    "proteins": "Proteins",
+    "salt": "Salt",
+    "ashes": "Ashes",
+    "sodium": "Sodium",
+    "polyunsaturatedFattyAcids": "Polyunsaturated fatty acids",
+    "polyalcohols": "Polyalcohols",
+    "starch": "Starch",
+    "organicAcids": "Organic acids",
+    "alcoholicStrength": "Alcoholic strength",
+    "clickToOpen": "Click to open",
+    "monounsaturatedFattyAcids": "Monounsaturated fatty acids"
+  },
+  "nutrients": "Nutritional Information"
+}

@@ -127,6 +127,20 @@ export interface IAppRequest extends AxiosRequestConfig {
   url: string;
   method?: IHttpMethodType;
   useToken?: boolean;
+  useLocale?: boolean;
 }
 
 export type SVGProps = React.SVGProps<SVGSVGElement>;
+
+export interface ErrorsLocation {
+  [key: string]: unknown;
+}
+export interface Errors {
+  message: string;
+  location: ErrorsLocation;
+}
+
+export interface IGetTypeFile {
+  name: string;
+  contentType: string;
+}

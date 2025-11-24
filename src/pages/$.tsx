@@ -1,10 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { NotFound } from "~/components";
+import NotFound404Page from "~/components/error404";
 
 export const Route = createFileRoute("/$")({
-  component: NotFoundPage,
+  component: NotFound404Page,
 });
-
-function NotFoundPage() {
-  return <NotFound />;
-}
